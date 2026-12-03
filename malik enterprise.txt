@@ -1,0 +1,32 @@
+START
+
+INPUT customer_name
+INPUT airtime_amount
+
+IF airtime_amount > 5000 AND airtime_amount < 10000 THEN
+    discount_rate = 5
+
+ELSE IF airtime_amount >= 10000 AND airtime_amount <= 15000 THEN
+    discount_rate = 10
+
+ELSE IF airtime_amount > 15000 AND airtime_amount <= 20000 THEN
+    discount_rate = 15
+
+ELSE IF airtime_amount > 20000 THEN
+    discount_rate = 25
+
+ELSE
+    discount_rate = 0
+END IF
+
+discount_amount = airtime_amount * discount_rate / 100
+
+amount_to_pay = airtime_amount - discount_amount
+
+OUTPUT customer_name
+OUTPUT airtime_amount
+OUTPUT discount_rate
+OUTPUT discount_amount
+OUTPUT amount_to_pay
+
+STOP
